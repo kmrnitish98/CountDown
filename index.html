@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Big Billion Day</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body{
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            height:100vh;
+            background-color: rgb(255, 206, 142);
+        }
+        .countdown{
+              background-color: antiquewhite;
+              text-align: center;
+              border-radius:10px;
+              box-shadow:10px 7px 10px grey;
+        }
+        .big{
+            font-family:arial black;
+            color: rgb(1, 102, 23);
+            font-size:2em;
+        }
+        .box{
+            display:flex;
+            justify-content: center;
+        }
+        .box div{
+            padding:10px;
+            background-color: rgb(255, 255, 255);
+            margin:5px;
+            border-radius:10px;
+            font-size:3em;
+        }
+        .count{
+            display:flex;
+            flex-direction: column;
+            width:100px;
+            color:brown;
+            font-weight:bold;
+            box-shadow:5px 5px 10px gray;
+        }
+        #progress
+        {
+            transition:width 1s ease-in-out;
+            height:100%;
+            width:0%;
+        }
+    </style>
+    <script>
+         var expirydate=new Date(" JULY 30, 2026 24:00:0").getTime();
+         var time=new Date().getTime();
+         var timer=setInterval(function()
+         {
+             var currenttime=new Date().getTime();
+             var now=expirydate-currenttime;
+             var day=Math.floor(now/(24*60*60*1000));
+             var hour=Math.floor(now%(24*60*60*1000)/(60*60*1000));
+             var mint=Math.floor(now%(60*60*1000)/(60*1000));
+             var second=Math.floor(now%(60*1000)/(1000));
+
+             document.getElementById("day").innerHTML=day;
+             document.getElementById("hour").innerHTML=hour;
+             document.getElementById("mint").innerHTML=mint;
+             document.getElementById("send").innerHTML=second;
+
+             var end=day+hour+mint+second;
+
+             if(end<0)
+             {
+                clearTimeout(timer);
+                var session=document.getElementById("expire");
+                session.innerHTML="EXPIRED";
+                session.style.color="red";
+                session.style.textAlign="right";
+                session.style.fontSize="2em";
+                session.style.fontFamily="arial black"
+             }
+             var distance=currenttime-time;
+             var pro=(distance/now)*100;
+             document.getElementById("progress").style.width=pro +"%";
+            
+             if(day<10)
+             {
+                document.getElementById("day").innerHTML="0"+day;
+             }
+             if(hour<10)
+             {
+                document.getElementById("hour").innerHTML="0"+hour;
+             }
+             if(mint<10)
+             {
+                document.getElementById("mint").innerHTML="0"+mint;
+             }
+             if(second<10)
+             {
+                document.getElementById("send").innerHTML="0"+second;
+             }
+             
+         }
+          ,1000);
+    </script>
+</head>
+<body onload="bodyload()">
+    <div class="countdown p-5 w-50 text-center">
+        <div class="big bi bi-bag-plus-fill"> Big Billion Day Sale</div>
+        <div class="box text-center my-4" id="expire">
+            <div class="count"><span id="day">00</span><span class="fs-5">Days</span></div>
+            <div class="count"><span id="hour">00</span><span class="fs-5">Hour</span></div>
+            <div class="count"><span id="mint">00</span><span class="fs-5"> Mint</span></div>
+            <div class="count"><span id="send">00</span><span class="fs-5">Second</span></div>
+        </div>
+        <div class="mb-2 fw-bold fs-5 text-success">Expiry Timing</div>
+        <div class="progress rounded rounded-5 bg-secondary mb-4">
+             <div class="progress-bar rounded rounded-5 bg-info" id="progress"></div>
+        </div>
+    </div>
+
+</body>
+</html>
